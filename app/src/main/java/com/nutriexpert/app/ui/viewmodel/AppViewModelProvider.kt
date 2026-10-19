@@ -18,6 +18,12 @@ object AppViewModelProvider {
         initializer {
             InicioViewModel(miApp().container.sesionRepository)
         }
+        initializer {
+            CalculoInversoViewModel()
+        }
+        initializer {
+            CalculadoraDirectaViewModel()
+        }
     }
 }
 
