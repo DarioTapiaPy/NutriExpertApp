@@ -13,7 +13,24 @@ app/build
 # Compiled class file
 *.class
 
-# Log file
+# Gradle
+.gradle/
+**/build/
+.kotlin/
+
+# Android
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Seguridad
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+
+# Archivos temporales
 *.log
 
 # BlueJ files
