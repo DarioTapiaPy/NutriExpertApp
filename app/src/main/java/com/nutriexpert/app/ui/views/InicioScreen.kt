@@ -8,7 +8,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.filled.Assessment
+import androidx.compose.material.icons.filled.Calculate
+import androidx.compose.material.icons.filled.Eco
+import androidx.compose.material.icons.filled.Logout
+import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -28,42 +32,40 @@ import com.nutriexpert.app.R
 import com.nutriexpert.app.ui.viewmodel.AppViewModelProvider
 import com.nutriexpert.app.ui.viewmodel.InicioViewModel
 
-// COLORES NUTRIEXPERT
+// COLORES CORPORATIVOS NUTRIEXPERT
 private val AzulNutri = Color(0xFF08546A)
 private val VerdeNutri = Color(0xFF63AA43)
 private val VerdeMenu = Color(0xFF103F42)
 private val FondoNutri = Color(0xFFF3F7F7)
 private val FondoBoton = Color(0xFFE9F0F4)
 
-// MODULOS DISPONIBLES
+// CUATRO MODULOS DEL PROGRAMA NUTRICIONAL
 private enum class Modulo(
     val titulo: String,
     val descripcion: String,
     val icono: ImageVector
 ) {
-    DASHBOARD(
-        "Inicio / Dashboard",
-        "Bienvenido al sistema NutriExpert.",
-        Icons.Filled.Home
+    CALCULO_INVERSO(
+        "1. Cálculo Inverso (Demanda → Dosis)",
+        "Permite convertir una demanda nutricional en dosis de fertilizantes. Aquí incorporaremos las fórmulas de cálculo.",
+        Icons.Filled.Calculate
     ),
-    SUELO(
-        "Suelo & Balance",
-        "Análisis del suelo y balance de nutrientes.",
-        Icons.Filled.Terrain
-    ),
-    FOLIAR(
-        "Diagnóstico Foliar",
-        "Evaluación del estado nutricional de las plantas.",
-        Icons.Filled.Eco
-    ),
-    FERTIRRIEGO(
-        "Fertirriego & Programación",
-        "Gestión de fertilizantes y programación de riegos.",
+
+    CALCULADORA_DIRECTA(
+        "2. Calculadora Directa & Estanques",
+        "Aquí incorporaremos el cálculo de aportes de fertilizantes y la preparación de estanques.",
         Icons.Filled.WaterDrop
     ),
-    REPORTE(
-        "Reporte Consolidado",
-        "Consulta de resultados e informes agrícolas.",
+
+    DISTRIBUCION_FENOLOGICA(
+        "3. Distribución Fenológica & Operación Riego",
+        "Aquí incorporaremos la distribución de nutrientes por etapa fenológica y la programación de riegos.",
+        Icons.Filled.Eco
+    ),
+
+    CATALOGO_MATERIALES(
+        "4. Catálogo Materiales (Físico-Químico)",
+        "Aquí mostraremos las propiedades físico-químicas de los materiales e insumos agrícolas.",
         Icons.Filled.Assessment
     )
 }
@@ -75,9 +77,11 @@ fun InicioScreen(
         factory = AppViewModelProvider.Factory
     )
 ) {
+
+    // CORREO DEL USUARIO AUTENTICADO
     val email by viewModel.emailActual.collectAsStateWithLifecycle()
 
-    // Guarda el modulo seleccionado
+    // MODULO ACTUALMENTE SELECCIONADO
     var seleccion by rememberSaveable {
         mutableIntStateOf(0)
     }
@@ -95,7 +99,7 @@ fun InicioScreen(
                 .verticalScroll(rememberScrollState())
         ) {
 
-            // ENCABEZADO Y LOGO
+            // ENCABEZADO CON LOGO NUTRIEXPERT
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -106,7 +110,7 @@ fun InicioScreen(
 
                 Image(
                     painter = painterResource(
-                        id = R.drawable.nutriexpert_logo
+                        R.drawable.nutriexpert_logo
                     ),
                     contentDescription = "Logo NutriExpert",
                     modifier = Modifier
@@ -115,7 +119,9 @@ fun InicioScreen(
                     contentScale = ContentScale.Fit
                 )
 
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(
+                    modifier = Modifier.width(12.dp)
+                )
 
                 Column(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -154,39 +160,25 @@ fun InicioScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
 
+                // TITULO DEL PROGRAMA
                 Text(
-                    text = "MÓDULOS DEL SISTEMA",
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = AzulNutri
+                    text = "Programa Nutricional, Fertirriego & Programación de Riegos",
+                    color = AzulNutri,
+                    fontSize = 16.sp,
+                    lineHeight = 21.sp,
+                    fontWeight = FontWeight.ExtraBold
                 )
 
-                // MENU EN DOS COLUMNAS
-                Modulo.entries.toList().chunked(2).forEach { fila ->
+                // MENU DE DOS COLUMNAS Y DOS FILAS
+                Modulo.entries.toList()
+                    .chunked(2)
+                    .forEach { fila ->
 
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
 
-                        if (fila.size == 1) {
-
-                            // Ultimo boton de ancho completo
-                            val modulo = fila.first()
-                            val indice = Modulo.entries.indexOf(modulo)
-
-                            BotonModulo(
-                                modulo = modulo,
-                                seleccionado = seleccion == indice,
-                                modifier = Modifier.fillMaxWidth(),
-                                onClick = {
-                                    seleccion = indice
-                                }
-                            )
-
-                        } else {
-
-                            // Dos botones por fila
                             fila.forEach { modulo ->
 
                                 val indice = Modulo.entries.indexOf(modulo)
@@ -202,11 +194,12 @@ fun InicioScreen(
                             }
                         }
                     }
-                }
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(
+                    modifier = Modifier.height(4.dp)
+                )
 
-                // CONTENIDO DEL MODULO ACTIVO
+                // CONTENIDO DEL MODULO SELECCIONADO
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(14.dp),
@@ -232,60 +225,51 @@ fun InicioScreen(
                                 tint = VerdeMenu
                             )
 
-                            Spacer(modifier = Modifier.width(10.dp))
+                            Spacer(
+                                modifier = Modifier.width(10.dp)
+                            )
 
                             Text(
                                 text = moduloActual.titulo,
-                                fontSize = 18.sp,
-                                lineHeight = 23.sp,
+                                fontSize = 17.sp,
+                                lineHeight = 22.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = AzulNutri
                             )
                         }
 
-                        if (moduloActual == Modulo.DASHBOARD) {
+                        // DESCRIPCION DEL MODULO
+                        Text(
+                            text = moduloActual.descripcion,
+                            color = Color.DarkGray,
+                            fontSize = 14.sp
+                        )
+
+                        // ESPACIO PARA FUTURAS FUNCIONALIDADES
+                        Surface(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(10.dp),
+                            color = FondoNutri
+                        ) {
 
                             Text(
-                                text = "¡Bienvenido a NutriExpert!",
-                                fontWeight = FontWeight.Bold,
-                                color = VerdeMenu
-                            )
-
-                            Text(
-                                text = "Sesión iniciada como: ${email.orEmpty()}",
+                                text = "Pantalla inicial: las herramientas y cálculos de este módulo se programarán en una siguiente etapa.",
+                                modifier = Modifier.padding(14.dp),
+                                color = AzulNutri,
                                 fontSize = 13.sp
                             )
-
-                            Text(
-                                text = "Selecciona uno de los módulos para acceder a las herramientas del sistema.",
-                                color = Color.DarkGray
-                            )
-
-                        } else {
-
-                            Text(
-                                text = moduloActual.descripcion,
-                                color = Color.DarkGray
-                            )
-
-                            Surface(
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(10.dp),
-                                color = FondoNutri
-                            ) {
-
-                                Text(
-                                    text = "Este módulo está preparado para incorporar sus funcionalidades.",
-                                    modifier = Modifier.padding(14.dp),
-                                    color = AzulNutri,
-                                    fontSize = 13.sp
-                                )
-                            }
                         }
                     }
                 }
 
-                // BOTON CERRAR SESION
+                // INFORMACION DEL USUARIO
+                Text(
+                    text = "Sesión iniciada como: ${email.orEmpty()}",
+                    color = AzulNutri,
+                    fontSize = 12.sp
+                )
+
+                // CERRAR SESION
                 OutlinedButton(
                     onClick = {
                         viewModel.cerrarSesion()
@@ -302,7 +286,9 @@ fun InicioScreen(
                         contentDescription = null
                     )
 
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(
+                        modifier = Modifier.width(8.dp)
+                    )
 
                     Text("Cerrar sesión")
                 }
@@ -311,7 +297,7 @@ fun InicioScreen(
     }
 }
 
-// BOTON REUTILIZABLE PARA TODOS LOS MODULOS
+// COMPONENTE REUTILIZABLE PARA LOS BOTONES
 @Composable
 private fun BotonModulo(
     modulo: Modulo,
@@ -322,7 +308,7 @@ private fun BotonModulo(
 
     Button(
         onClick = onClick,
-        modifier = modifier.heightIn(min = 98.dp),
+        modifier = modifier.heightIn(min = 112.dp),
         shape = RoundedCornerShape(12.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = if (seleccionado) {
@@ -350,15 +336,16 @@ private fun BotonModulo(
                 modifier = Modifier.size(25.dp)
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(
+                modifier = Modifier.height(8.dp)
+            )
 
             Text(
                 text = modulo.titulo,
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
                 fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center,
-                maxLines = 3
+                textAlign = TextAlign.Center
             )
         }
     }
