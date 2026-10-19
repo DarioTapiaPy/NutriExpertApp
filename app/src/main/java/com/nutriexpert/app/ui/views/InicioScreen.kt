@@ -1,4 +1,3 @@
-
 package com.nutriexpert.app.ui.views
 
 import androidx.compose.foundation.Image
@@ -53,7 +52,7 @@ private enum class Modulo(
 
     CALCULADORA_DIRECTA(
         "2. Calculadora Directa & Estanques",
-        "Aquí incorporaremos el cálculo de aportes de fertilizantes y la preparación de estanques.",
+        "Calcula el aporte nutricional completo (kg/há) por fertilizante y ajusta la distribución fenológica comercial.",
         Icons.Filled.WaterDrop
     ),
 
@@ -246,20 +245,26 @@ fun InicioScreen(
                         )
 
                         // CONTENIDO DEL MÓDULO SELECCIONADO
-                        if (moduloActual == Modulo.CALCULO_INVERSO) {
-                            CalculoInversoScreen()
-                        } else {
-                            Surface(
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(10.dp),
-                                color = FondoNutri
-                            ) {
-                                Text(
-                                    text = "Pantalla inicial: las herramientas y cálculos de este módulo se programarán en una siguiente etapa.",
-                                    modifier = Modifier.padding(14.dp),
-                                    color = AzulNutri,
-                                    fontSize = 13.sp
-                                )
+                        when (moduloActual) {
+                            Modulo.CALCULO_INVERSO -> {
+                                CalculoInversoScreen()
+                            }
+                            Modulo.CALCULADORA_DIRECTA -> {
+                                CalculadoraDirectaScreen()
+                            }
+                            else -> {
+                                Surface(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(10.dp),
+                                    color = FondoNutri
+                                ) {
+                                    Text(
+                                        text = "Pantalla inicial: las herramientas y cálculos de este módulo se programarán en una siguiente etapa.",
+                                        modifier = Modifier.padding(14.dp),
+                                        color = AzulNutri,
+                                        fontSize = 13.sp
+                                    )
+                                }
                             }
                         }
                     }

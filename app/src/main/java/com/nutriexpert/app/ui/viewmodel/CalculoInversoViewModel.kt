@@ -36,52 +36,57 @@ class CalculoInversoViewModel : ViewModel() {
     }
 
     fun onReqNChange(value: String) {
-        _uiState.update { it.copy(reqNText = value) }
+        _uiState.update { it.copy(resultado = null, reqNText = value) }
     }
 
     fun onReqP2O5Change(value: String) {
-        _uiState.update { it.copy(reqP2O5Text = value) }
+        _uiState.update { it.copy(resultado = null, reqP2O5Text = value) }
     }
 
     fun onReqK2OChange(value: String) {
-        _uiState.update { it.copy(reqK2OText = value) }
+        _uiState.update { it.copy(resultado = null, reqK2OText = value) }
     }
 
     fun onReqCaOChange(value: String) {
-        _uiState.update { it.copy(reqCaOText = value) }
+        _uiState.update { it.copy(resultado = null, reqCaOText = value) }
     }
 
     fun onReqMgOChange(value: String) {
-        _uiState.update { it.copy(reqMgOText = value) }
+        _uiState.update { it.copy(resultado = null, reqMgOText = value) }
     }
 
     fun onFuenteNChange(fuente: Fertilizante) {
-        _uiState.update { it.copy(fuenteN = fuente) }
+        _uiState.update { it.copy(resultado = null, fuenteN = fuente) }
     }
 
     fun onFuentePChange(fuente: Fertilizante) {
-        _uiState.update { it.copy(fuenteP = fuente) }
+        _uiState.update { it.copy(resultado = null, fuenteP = fuente) }
     }
 
     fun onFuenteKChange(fuente: Fertilizante) {
-        _uiState.update { it.copy(fuenteK = fuente) }
+        _uiState.update { it.copy(resultado = null, fuenteK = fuente) }
     }
 
     fun onFuenteCaChange(fuente: Fertilizante) {
-        _uiState.update { it.copy(fuenteCa = fuente) }
+        _uiState.update { it.copy(resultado = null, fuenteCa = fuente) }
     }
 
     fun onFuenteMgChange(fuente: Fertilizante) {
-        _uiState.update { it.copy(fuenteMg = fuente) }
+        _uiState.update { it.copy(resultado = null, fuenteMg = fuente) }
     }
 
     fun calcular() {
         val state = _uiState.value
-        val reqN = state.reqNText.toDoubleOrNull() ?: 0.0
-        val reqP2O5 = state.reqP2O5Text.toDoubleOrNull() ?: 0.0
-        val reqK2O = state.reqK2OText.toDoubleOrNull() ?: 0.0
-        val reqCaO = state.reqCaOText.toDoubleOrNull() ?: 0.0
-        val reqMgO = state.reqMgOText.toDoubleOrNull() ?: 0.0
+        val entradas = listOf(state.reqNText, state.reqP2O5Text, state.reqK2OText,
+            state.reqCaOText, state.reqMgOText).map {
+            it.trim().replace(",", ".").toDoubleOrNull()
+        }
+        if (entradas.any { it == null || !it.isFinite() || it < 0.0 }) {
+            _uiState.update { it.copy(resultado = null,
+                mensajeToast = "Ingresa requerimientos numéricos mayores o iguales a cero.") }
+            return
+        }
+        val (reqN, reqP2O5, reqK2O, reqCaO, reqMgO) = entradas.map { requireNotNull(it) }
 
         val res = CalculoInversoEngine.calcular(
             reqN = reqN,

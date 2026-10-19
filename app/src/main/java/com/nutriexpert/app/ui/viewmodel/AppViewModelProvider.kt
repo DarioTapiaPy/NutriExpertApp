@@ -21,6 +21,9 @@ object AppViewModelProvider {
         initializer {
             CalculoInversoViewModel()
         }
+        initializer {
+            CalculadoraDirectaViewModel()
+        }
     }
 }
 
