@@ -18,6 +18,9 @@ object AppViewModelProvider {
         initializer {
             InicioViewModel(miApp().container.sesionRepository)
         }
+        initializer {
+            CatalogoViewModel(miApp().container.catalogoRepository)
+        }
     }
 }
 

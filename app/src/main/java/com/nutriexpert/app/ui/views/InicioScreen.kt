@@ -15,7 +15,6 @@ import androidx.compose.material.icons.filled.Logout
 import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -30,6 +29,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nutriexpert.app.R
 import com.nutriexpert.app.ui.viewmodel.AppViewModelProvider
+import com.nutriexpert.app.ui.viewmodel.InicioEvento
 import com.nutriexpert.app.ui.viewmodel.InicioViewModel
 
 // COLORES CORPORATIVOS NUTRIEXPERT
@@ -73,6 +73,7 @@ private enum class Modulo(
 @Composable
 fun InicioScreen(
     onSesionCerrada: () -> Unit,
+    onAbrirCatalogo: () -> Unit,
     viewModel: InicioViewModel = viewModel(
         factory = AppViewModelProvider.Factory
     )
@@ -81,9 +82,15 @@ fun InicioScreen(
     // CORREO DEL USUARIO AUTENTICADO
     val email by viewModel.emailActual.collectAsStateWithLifecycle()
 
-    // MODULO ACTUALMENTE SELECCIONADO
-    var seleccion by rememberSaveable {
-        mutableIntStateOf(0)
+    // EL ESTADO DEL MENU SE CONSERVA EN EL VIEWMODEL AL VOLVER DEL CATALOGO
+    val seleccion by viewModel.moduloSeleccionado.collectAsStateWithLifecycle()
+
+    LaunchedEffect(viewModel) {
+        viewModel.eventos.collect { evento ->
+            when (evento) {
+                InicioEvento.AbrirCatalogo -> onAbrirCatalogo()
+            }
+        }
     }
 
     val moduloActual = Modulo.entries[seleccion]
@@ -188,7 +195,7 @@ fun InicioScreen(
                                     seleccionado = seleccion == indice,
                                     modifier = Modifier.weight(1f),
                                     onClick = {
-                                        seleccion = indice
+                                        viewModel.seleccionarModulo(indice)
                                     }
                                 )
                             }

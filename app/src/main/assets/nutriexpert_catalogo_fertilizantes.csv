@@ -1,0 +1,32 @@
+Producto;Solubilidad (g/L);pH (sol 1%);CE 1g/L (dS/m);Grupo;N%;P2O5%;K2O%;S%;CaO%;MgO%
+Ácido fosfórico (85%);1000;1.5;0.35;B;0;52;0;0;0;0
+Sulfato de potasio;120;4.5;1.5;B;0;0;51;17;0;0
+Sulfato de potasio y magnesio;240;6;1.2;B;0;0;49;16;0;6
+Nitrato de potasio;315;7;1.3;A_B;13;0;45;0;0;0
+Nitrato de Potasio 13-00-36;300;7;1.25;A_B;13;0;36;0;0;0
+Fosfato monoamónico;370;4.5;0.8;B;12;60;0;0;0;0
+Nitrato de amonio;1900;5.5;1.1;A_B;34;0;0;0;0;0
+Sulfonitrato de amonio 26%;600;5;1.35;B;26;0;0;13;0;0
+Sulfato de Magnesio Anhidro;350;6.5;0.9;B;0;0;0;26;0;32
+Sulfato de Magnesio Heptahidratado;710;6;0.7;B;0;0;0;13;0;16
+Sulfato de Amonio;750;5;1.4;B;21;0;0;22;0;0
+Fertitec 21% + DMPP;750;5;1.4;B;21;0;0;22;0;0
+Fosfato monopotásico;230;4.5;0.7;B;0;52;34;0;0;0
+Nitrato de calcio;1200;6;1.2;A;16;0;0;0;27;0
+Nitrato de magnesio;700;6;0.9;A_B;12;0;0;0;0;15
+Muriato de potasio;340;7;1.8;A_B;0;0;60;0;0;0
+Urea granulada;1000;7;0.05;A_B;46;0;0;0;0;0
+SmartBlue + N2 Stabil;1000;7;0.05;A_B;46;0;0;0;0;0
+Fe EDDHA 6% - 80% Orto-Orto;60;8;0.4;A;0;0;0;0;0;0
+Sulfato de Zinc Heptahidratado;960;5;0.8;B;0;0;0;19;0;0
+Sulfato de Cobre;320;4;0.85;B;0;0;0;0;0;0
+Sulfato de Manganeso;630;5;0.8;B;0;0;0;36;0;0
+Molibdato de Sodio;560;6;0.6;A_B;0;0;0;0;0;0
+Sulfato de Fierro;290;3.5;0.85;B;0;0;0;11;0;0
+Ácido Bórico;47;5;0.02;A_B;0;0;0;0;0;17
+Zn EDTA;800;6.5;0.3;A_B;0;0;0;0;0;0
+Mn EDTA;800;6.5;0.3;A_B;0;0;0;0;0;13
+Mg EDTA;750;6.5;0.3;A_B;0;0;0;0;0;6
+Cu EDTA;800;6.5;0.3;A_B;0;0;0;0;0;0
+Fe EDTA;900;6.5;0.3;A_B;0;0;0;0;0;0
+Fosfato de urea;960;1.8;0.85;B;16;45;0;0;0;0
