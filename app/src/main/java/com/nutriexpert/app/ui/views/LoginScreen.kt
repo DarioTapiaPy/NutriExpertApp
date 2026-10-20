@@ -139,10 +139,6 @@ fun LoginScreen(
             TextButton(onClick = onIrARegistro) {
                 Text("¿No tienes cuenta? Crear cuenta")
             }
-            Spacer(Modifier.height(16.dp))
-            Text("Versión académica de demostración",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
