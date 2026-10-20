@@ -19,6 +19,7 @@ object AppViewModelProvider {
             InicioViewModel(miApp().container.sesionRepository)
         }
         initializer {
+            CatalogoViewModel(miApp().container.catalogoRepository)
             CalculoInversoViewModel()
         }
         initializer {

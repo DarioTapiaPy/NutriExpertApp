@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.nutriexpert.app.ui.views.CatalogoScreen
 import com.nutriexpert.app.ui.views.InicioScreen
 import com.nutriexpert.app.ui.views.LoginScreen
 import com.nutriexpert.app.ui.views.RegistroScreen
@@ -28,6 +29,11 @@ fun AppNavigation(navController: NavHostController) {
         }
         composable("inicio") {
             InicioScreen(
+                onAbrirCatalogo = {
+                    navController.navigate("catalogo_materiales") {
+                        launchSingleTop = true
+                    }
+                },
                 onSesionCerrada = {
                     navController.navigate("login") {
                         popUpTo("inicio") { inclusive = true }
@@ -35,6 +41,9 @@ fun AppNavigation(navController: NavHostController) {
                     }
                 }
             )
+        }
+        composable("catalogo_materiales") {
+            CatalogoScreen(onVolver = { navController.popBackStack() })
         }
     }
 }
