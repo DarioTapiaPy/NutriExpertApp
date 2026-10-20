@@ -20,6 +20,10 @@ object AppViewModelProvider {
         }
         initializer {
             CatalogoViewModel(miApp().container.catalogoRepository)
+            CalculoInversoViewModel()
+        }
+        initializer {
+            CalculadoraDirectaViewModel()
         }
     }
 }
