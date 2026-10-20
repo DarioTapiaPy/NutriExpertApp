@@ -1,3 +1,4 @@
+
 package com.nutriexpert.app.ui.viewmodel
 
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
@@ -8,20 +9,38 @@ import com.nutriexpert.app.MyApplication
 
 /** Misma fábrica manual de ViewModels que usa MisNotesAppMVVM. */
 object AppViewModelProvider {
+
     val Factory = viewModelFactory {
+
         initializer {
-            LoginViewModel(miApp().container.usuarioRepository, miApp().container.sesionRepository)
+            LoginViewModel(
+                miApp().container.usuarioRepository,
+                miApp().container.sesionRepository
+            )
         }
+
         initializer {
-            RegistroViewModel(miApp().container.usuarioRepository)
+            RegistroViewModel(
+                miApp().container.usuarioRepository
+            )
         }
+
         initializer {
-            InicioViewModel(miApp().container.sesionRepository)
+            InicioViewModel(
+                miApp().container.sesionRepository
+            )
         }
+
         initializer {
-            CatalogoViewModel(miApp().container.catalogoRepository)
+            CatalogoViewModel(
+                miApp().container.catalogoRepository
+            )
+        }
+
+        initializer {
             CalculoInversoViewModel()
         }
+
         initializer {
             CalculadoraDirectaViewModel()
         }
