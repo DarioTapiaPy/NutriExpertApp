@@ -4,9 +4,9 @@ import androidx.compose.ui.graphics.Color
 
 // COLORES CORPORATIVOS NUTRIEXPERT
 val AzulNutri = Color(0xFF08546A)
-val VerdeNutri = Color(0xFF63AA43)
+val VerdeNutri = Color(0xFF367A2F)
 val VerdeMenu = Color(0xFF103F42)
-val FondoNutri = Color(0xFFF3F7F7)
+val FondoNutri = Color(0xFFF8FAF7)
 val FondoBoton = Color(0xFFE9F0F4)
 val NaranjaCalcular = Color(0xFFD97706)
 

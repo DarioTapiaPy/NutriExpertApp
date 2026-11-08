@@ -45,6 +45,8 @@ import com.nutriexpert.app.ui.components.MarcaNutriExpert
 import com.nutriexpert.app.ui.viewmodel.AppViewModelProvider
 import com.nutriexpert.app.ui.viewmodel.LoginEvento
 import com.nutriexpert.app.ui.viewmodel.LoginViewModel
+import androidx.compose.material3.CardDefaults
+import androidx.compose.ui.graphics.Color
 
 @Composable
 fun LoginScreen(
@@ -75,8 +77,16 @@ fun LoginScreen(
         ) {
             MarcaNutriExpert()
             Spacer(Modifier.height(32.dp))
-            Card(modifier = Modifier.fillMaxWidth()) {
-                Column(
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(0xFFEAF2EC),
+                    contentColor = Color(0xFF182D28)
+                )
+            ) {
+
+            Column(
                     modifier = Modifier.padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
