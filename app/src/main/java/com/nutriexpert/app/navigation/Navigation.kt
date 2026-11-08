@@ -5,24 +5,38 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.compose.material3.Text
 import com.nutriexpert.app.ui.views.*
-import com.nutriexpert.app.ui.views.DistribucionFenologicaScreen
 
 @Composable
 fun AppNavigation(navController: NavHostController) {
 
     NavHost(
         navController = navController,
-        startDestination = "login"
+        startDestination = "splash"
     ) {
+
+        // PANTALLA DE BIENVENIDA ANIMADA
+        composable("splash") {
+            SplashAnimadaScreen(
+                onTerminar = {
+                    navController.navigate("login") {
+                        popUpTo("splash") {
+                            inclusive = true
+                        }
+                        launchSingleTop = true
+                    }
+                }
+            )
+        }
 
         // INICIO DE SESIÓN
         composable("login") {
             LoginScreen(
                 onLoginExitoso = {
                     navController.navigate("inicio") {
-                        popUpTo("login") { inclusive = true }
+                        popUpTo("login") {
+                            inclusive = true
+                        }
                         launchSingleTop = true
                     }
                 },
@@ -58,14 +72,16 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 onSesionCerrada = {
                     navController.navigate("login") {
-                        popUpTo("inicio") { inclusive = true }
+                        popUpTo("inicio") {
+                            inclusive = true
+                        }
                         launchSingleTop = true
                     }
                 }
             )
         }
 
-        // MÓDULO 1
+        // MÓDULO 1: CÁLCULO INVERSO
         composable("calculo_inverso") {
             ModuloDetalleScreen(
                 titulo = "1. Cálculo Inverso (Demanda → Dosis)",
@@ -78,7 +94,7 @@ fun AppNavigation(navController: NavHostController) {
             }
         }
 
-        // MÓDULO 2
+        // MÓDULO 2: CALCULADORA DIRECTA
         composable("calculadora_directa") {
             ModuloDetalleScreen(
                 titulo = "2. Calculadora Directa & Estanques",
@@ -91,7 +107,7 @@ fun AppNavigation(navController: NavHostController) {
             }
         }
 
-        // MÓDULO 3
+        // MÓDULO 3: DISTRIBUCIÓN FENOLÓGICA
         composable("distribucion_fenologica") {
             ModuloDetalleScreen(
                 titulo = "3. Distribución Fenológica & Operación Riego",
@@ -100,14 +116,11 @@ fun AppNavigation(navController: NavHostController) {
                     navController.popBackStack()
                 }
             ) {
-
                 DistribucionFenologicaScreen()
-
-
             }
         }
 
-        // MÓDULO 4 - YA IMPLEMENTADO
+        // MÓDULO 4: CATÁLOGO
         composable("catalogo_materiales") {
             CatalogoScreen(
                 onVolver = {

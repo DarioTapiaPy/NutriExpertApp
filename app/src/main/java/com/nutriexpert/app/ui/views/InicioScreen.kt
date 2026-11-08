@@ -32,11 +32,11 @@ import com.nutriexpert.app.R
 import com.nutriexpert.app.ui.viewmodel.AppViewModelProvider
 import com.nutriexpert.app.ui.viewmodel.InicioViewModel
 
-// COLORES CORPORATIVOS NUTRIEXPERT
+
 private val AzulNutri = Color(0xFF08546A)
-private val VerdeNutri = Color(0xFF63AA43)
+private val VerdeNutri = Color(0xFF367A2F)
 private val VerdeMenu = Color(0xFF103F42)
-private val FondoNutri = Color(0xFFF3F7F7)
+private val FondoNutri = Color(0xFFF8FAF7)
 private val FondoBoton = Color(0xFFE9F0F4)
 
 // MODULOS DEL MENU PRINCIPAL
@@ -283,9 +283,9 @@ private fun BotonModulo(
 
             Text(
                 text = modulo.titulo,
-                fontSize = 12.sp,
-                lineHeight = 17.sp,
-                fontWeight = FontWeight.Bold,
+                fontSize = 14.sp,
+                lineHeight = 19.sp,
+                fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center
             )
         }
