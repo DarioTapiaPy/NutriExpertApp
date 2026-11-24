@@ -42,6 +42,13 @@ object AppViewModelProvider {
         }
 
         initializer {
+            PrediosViewModel(
+                miApp().container.predioRepository,
+                miApp().container.sesionRepository
+            )
+        }
+
+        initializer {
             CalculadoraDirectaViewModel()
         }
     }

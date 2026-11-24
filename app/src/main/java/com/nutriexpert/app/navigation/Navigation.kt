@@ -70,6 +70,9 @@ fun AppNavigation(navController: NavHostController) {
                 onAbrirCatalogo = {
                     navController.navigate("catalogo_materiales")
                 },
+                onAbrirPredios = {
+                    navController.navigate("predios")
+                },
                 onSesionCerrada = {
                     navController.navigate("login") {
                         popUpTo("inicio") {
@@ -79,6 +82,11 @@ fun AppNavigation(navController: NavHostController) {
                     }
                 }
             )
+        }
+
+        // MÓDULO 5: GESTIÓN DE PREDIOS
+        composable("predios") {
+            PrediosScreen(onVolver = { navController.popBackStack() })
         }
 
         // MÓDULO 1: CÁLCULO INVERSO

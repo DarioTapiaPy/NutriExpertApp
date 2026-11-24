@@ -36,6 +36,8 @@ android {
         jvmTarget = "11"
     }
     buildFeatures {
+        // BuildConfig.DEBUG permite ofrecer el acceso ficticio solo en builds de desarrollo.
+        buildConfig = true
         compose = true
     }
 }

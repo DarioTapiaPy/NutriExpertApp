@@ -24,6 +24,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -142,6 +143,21 @@ fun LoginScreen(
                         } else {
                             Text("Iniciar sesión")
                         }
+                    }
+
+                    if (viewModel.modoDemoDisponible) {
+                        OutlinedButton(
+                            onClick = viewModel::ingresarDemo,
+                            enabled = !estado.cargando,
+                            modifier = Modifier.fillMaxWidth().height(52.dp)
+                        ) {
+                            Text("Entrar en modo demostración")
+                        }
+                        Text(
+                            text = "Acceso ficticio para probar predios. No necesita AWS ni crea una cuenta real.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 }
             }
