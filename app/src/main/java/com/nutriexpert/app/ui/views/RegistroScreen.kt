@@ -74,6 +74,25 @@ fun RegistroScreen(
             Spacer(Modifier.height(20.dp))
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+
+
+                    OutlinedTextField(
+                        value = estado.nombre,
+                        onValueChange = viewModel::onNombreChange,
+                        label = { Text("Nombre completo") },
+                        singleLine = true,
+                        isError = estado.nombreError != null,
+                        supportingText = if (estado.nombreError != null) {
+                            { Text(estado.nombreError.orEmpty()) }
+                        } else null,
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Text,
+                            imeAction = ImeAction.Next
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+
                     OutlinedTextField(
                         value = estado.email,
                         onValueChange = viewModel::onEmailChange,

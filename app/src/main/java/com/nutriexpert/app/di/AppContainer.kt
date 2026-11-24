@@ -10,7 +10,10 @@ import com.nutriexpert.app.data.room.AppDatabase
 class AppContainer(context: Context) {
     private val database = AppDatabase.getInstance(context)
 
-    val usuarioRepository = UsuarioRepository(database.usuarioDao())
+    val usuarioRepository = UsuarioRepository(
+        database.usuarioDao(),
+        com.nutriexpert.app.data.remote.UsuarioApiService()
+    )
     val sesionRepository = SesionRepository()
     val catalogoRepository = CatalogoRepository(context.applicationContext)
 }

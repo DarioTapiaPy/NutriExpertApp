@@ -69,14 +69,23 @@ class LoginViewModel(
         _uiState.update { it.copy(cargando = true, generalError = null) }
         viewModelScope.launch {
             try {
+
                 val email = actual.email.trim().lowercase()
-                if (usuarioRepository.autenticar(email, actual.password)) {
-                    sesionRepository.iniciar(email)
+
+                val token = usuarioRepository.autenticar(
+                    email,
+                    actual.password
+                )
+
+                if (token != null) {
+                    sesionRepository.iniciar(email, token)
                     _eventos.send(LoginEvento.AccesoCorrecto(email))
                 } else {
-                    _uiState.update { it.copy(generalError = "Correo o contraseña incorrectos") }
+                    _uiState.update {
+                        it.copy(generalError = "Correo o contraseña incorrectos")
+                    }
                 }
-            } catch (_: Exception) {
+            }catch (_: Exception) {
                 _uiState.update { it.copy(generalError = "No se pudo iniciar sesión. Intenta de nuevo") }
             } finally {
                 _uiState.update { it.copy(cargando = false) }

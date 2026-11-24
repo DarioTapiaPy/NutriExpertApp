@@ -15,6 +15,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class RegistroUiState(
+    val nombre: String = "",
+    val nombreError: String? = null,
     val email: String = "",
     val password: String = "",
     val confirmacion: String = "",
@@ -36,6 +38,16 @@ class RegistroViewModel(private val usuarioRepository: UsuarioRepository) : View
     private val _eventos = Channel<RegistroEvento>(Channel.BUFFERED)
     val eventos: Flow<RegistroEvento> = _eventos.receiveAsFlow()
 
+    fun onNombreChange(valor: String) {
+        _uiState.update {
+            it.copy(
+                nombre = valor,
+                nombreError = null,
+                generalError = null
+            )
+        }
+    }
+
     fun onEmailChange(v: String) {
         _uiState.update { it.copy(email = v, emailError = null, generalError = null) }
     }
@@ -49,6 +61,12 @@ class RegistroViewModel(private val usuarioRepository: UsuarioRepository) : View
     fun registrar() {
         val actual = _uiState.value
         if (actual.cargando) return
+
+
+        val errorNombre = when {
+            actual.nombre.isBlank() -> "Ingresa tu nombre completo"
+            else -> null
+        }
 
         val errorEmail = when {
             actual.email.isBlank() -> "Ingresa tu correo electrónico"
@@ -65,17 +83,30 @@ class RegistroViewModel(private val usuarioRepository: UsuarioRepository) : View
             actual.confirmacion != actual.password -> "Las contraseñas no coinciden"
             else -> null
         }
-        if (errorEmail != null || errorPassword != null || errorConfirmacion != null) {
+        if (errorNombre != null || errorEmail != null ||
+            errorPassword != null || errorConfirmacion != null) {
+
             _uiState.update {
-                it.copy(emailError = errorEmail, passwordError = errorPassword,
-                    confirmacionError = errorConfirmacion)
+                it.copy(
+                    nombreError = errorNombre,
+                    emailError = errorEmail,
+                    passwordError = errorPassword,
+                    confirmacionError = errorConfirmacion
+                )
             }
             return
         }
+
         _uiState.update { it.copy(cargando = true, generalError = null) }
         viewModelScope.launch {
             try {
-                val registrado = usuarioRepository.registrar(actual.email.trim(), actual.password)
+
+                val registrado = usuarioRepository.registrar(
+                    actual.nombre.trim(),
+                    actual.email.trim(),
+                    actual.password
+                )
+
                 if (registrado) {
                     _eventos.send(RegistroEvento.RegistroCorrecto)
                 } else {
