@@ -2,6 +2,7 @@ package com.nutriexpert.app.di
 
 import android.content.Context
 import com.nutriexpert.app.data.repository.CatalogoRepository
+import com.nutriexpert.app.data.repository.PredioRepository
 import com.nutriexpert.app.data.repository.SesionRepository
 import com.nutriexpert.app.data.repository.UsuarioRepository
 import com.nutriexpert.app.data.room.AppDatabase
@@ -16,4 +17,5 @@ class AppContainer(context: Context) {
     )
     val sesionRepository = SesionRepository()
     val catalogoRepository = CatalogoRepository(context.applicationContext)
+    val predioRepository = PredioRepository(database.predioDao())
 }

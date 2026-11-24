@@ -1,6 +1,7 @@
 package com.nutriexpert.app.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
+import com.nutriexpert.app.BuildConfig
 import androidx.lifecycle.viewModelScope
 import com.nutriexpert.app.data.repository.SesionRepository
 import com.nutriexpert.app.data.repository.UsuarioRepository
@@ -38,6 +39,17 @@ class LoginViewModel(
 
     private val _eventos = Channel<LoginEvento>(Channel.BUFFERED)
     val eventos: Flow<LoginEvento> = _eventos.receiveAsFlow()
+
+    /** La opción local existe en Debug; nunca reemplaza el login de AWS en Release. */
+    val modoDemoDisponible: Boolean = BuildConfig.DEBUG
+
+    fun ingresarDemo() {
+        if (!modoDemoDisponible || _uiState.value.cargando) return
+        sesionRepository.iniciarDemo()
+        viewModelScope.launch {
+            _eventos.send(LoginEvento.AccesoCorrecto(SesionRepository.CORREO_DEMO))
+        }
+    }
 
     fun onEmailChange(valor: String) {
         _uiState.update { it.copy(email = valor, emailError = null, generalError = null) }

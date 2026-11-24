@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Assessment
+import androidx.compose.material.icons.filled.Grass
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Eco
 import androidx.compose.material.icons.filled.Logout
@@ -154,12 +155,15 @@ fun InicioScreen(
     onAbrirCalculoInverso: () -> Unit = {},
     onAbrirCalculadoraDirecta: () -> Unit = {},
     onAbrirDistribucionFenologica: () -> Unit = {},
+    onAbrirPredios: () -> Unit = {},
     viewModel: InicioViewModel = viewModel(
         factory = AppViewModelProvider.Factory
     )
 ) {
 
     val email by viewModel.emailActual
+        .collectAsStateWithLifecycle()
+    val modoDemo by viewModel.modoDemostracion
         .collectAsStateWithLifecycle()
 
     val context = LocalContext.current
@@ -547,6 +551,19 @@ fun InicioScreen(
             HorizontalDivider(
                 color = Color(0xFFDDE5E5)
             )
+
+            if (modoDemo) {
+                Text(
+                    text = "MODO DEMOSTRACIÓN · Datos locales. Sin autenticación AWS.",
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(Color(0xFFEAF2EC))
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    color = VerdeNutri,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 12.sp
+                )
+            }
 
             // =====================================
             // CONTENIDO PRINCIPAL
@@ -936,6 +953,24 @@ fun InicioScreen(
                             }
                         }
                     }
+
+                // MÓDULO 5: PREDIOS (offline con Room, no requiere AWS)
+                Button(
+                    onClick = onAbrirPredios,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 78.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = FondoBoton,
+                        contentColor = AzulNutri
+                    )
+                ) {
+                    Icon(Icons.Filled.Grass, contentDescription = null)
+                    Spacer(Modifier.width(12.dp))
+                    Column {
+                        Text("5. Mis predios", fontWeight = FontWeight.Bold)
+                        Text("Crear y administrar predios sin conexión", fontSize = 12.sp)
+                    }
+                }
 
                 // =====================================
                 // INFORMACION DEL USUARIO

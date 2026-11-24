@@ -9,6 +9,7 @@ class InicioViewModel(
 ) : ViewModel() {
 
     val emailActual = sesionRepository.emailActual
+    val modoDemostracion = sesionRepository.modoDemostracion
 
     fun cerrarSesion() = sesionRepository.cerrar()
 }
